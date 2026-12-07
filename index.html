@@ -33,10 +33,12 @@
     .memory{background:white;border-radius:22px;overflow:hidden;box-shadow:0 12px 35px #4a172d12;border:1px solid #f1e3e8;transition:.3s}
     .memory:hover{transform:translateY(-5px);box-shadow:0 18px 42px #4a172d1c}
     .memory:last-child{grid-column:1/-1;max-width:510px;width:100%;justify-self:center}
-    .photo{height:300px;background:linear-gradient(135deg,#f3dce5,#ead0da);position:relative;overflow:hidden}
-    .photo img{width:100%;height:100%;object-fit:cover;display:block}
-    .photo .missing{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#8d6275;font-size:13px;line-height:1.6}
+    .photo{height:300px;background:linear-gradient(135deg,#f3dce5,#ead0da);position:relative;overflow:hidden;cursor:zoom-in}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+    .photo:hover img{transform:scale(1.045)}
+    .photo .missing{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#8d6275;font-size:13px;line-height:1.6;pointer-events:none}
     .photo img:not([src=""])+.missing{display:none}
+    .photo:after{content:"VIEW PHOTO ↗";position:absolute;right:14px;bottom:14px;background:#2b101dcc;color:white;border:1px solid #ffffff55;border-radius:99px;padding:8px 12px;font-size:9px;letter-spacing:1.5px;pointer-events:none}
     .memory-info{padding:22px 24px 25px}
     .memory-info small{letter-spacing:2px;color:#b16b86;font-size:10px;font-weight:700}
     .memory-info h3{font-size:27px;margin:8px 0;color:var(--wine)}
@@ -54,7 +56,25 @@
     footer{text-align:center;background:#2b101d;color:#9e7c8b;font-size:11px;padding:0 20px 28px;letter-spacing:1px}
     .float-heart{position:fixed;bottom:-30px;color:#d98aa4;opacity:0;pointer-events:none;z-index:5;animation:floatUp 7s linear infinite}
     @keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.5}90%{opacity:.4}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
-    @media(max-width:650px){.memories{grid-template-columns:1fr}.memory:last-child{grid-column:auto}.photo{height:270px}section{padding:65px 16px}.letter p{font-size:15px}}
+
+    /* Full-screen photo viewer */
+    .lightbox{position:fixed;inset:0;z-index:20;background:rgba(20,7,14,.96);display:none;align-items:center;justify-content:center;padding:24px}
+    .lightbox.open{display:flex}
+    .viewer{width:min(100%,1050px);height:100%;max-height:900px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+    .viewer-top{width:100%;display:flex;justify-content:space-between;align-items:center;color:#f9e8ee;padding:0 4px 16px}
+    .viewer-date{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#f0b9cb}
+    .viewer-count{font-size:12px;color:#c9aab7}
+    .viewer-image-wrap{width:100%;height:min(72vh,720px);display:flex;align-items:center;justify-content:center}
+    .viewer-image{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 20px 70px #0008}
+    .viewer-caption{color:#fcecf1;font-family:'Playfair Display',serif;font-size:23px;margin-top:17px;text-align:center}
+    .viewer-close,.viewer-arrow{border:1px solid #ffffff55;background:#ffffff12;color:white;cursor:pointer;display:grid;place-items:center;transition:.2s}
+    .viewer-close:hover,.viewer-arrow:hover{background:#ffffff30}
+    .viewer-close{width:42px;height:42px;border-radius:50%;font-size:24px}
+    .viewer-arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:58px;border-radius:14px;font-size:30px}
+    .viewer-prev{left:-66px}.viewer-next{right:-66px}
+    .viewer-hint{font-size:10px;letter-spacing:1px;color:#9e7c8b;margin-top:12px}
+    @media(max-width:800px){.viewer-prev{left:4px}.viewer-next{right:4px}.viewer-arrow{background:#2b101dcc;width:40px;height:48px}.viewer-image-wrap{height:65vh}}
+    @media(max-width:650px){.memories{grid-template-columns:1fr}.memory:last-child{grid-column:auto}.photo{height:270px}section{padding:65px 16px}.letter p{font-size:15px}.lightbox{padding:14px}.viewer-top{padding-bottom:10px}.viewer-caption{font-size:20px}.viewer-image-wrap{height:62vh}}
   </style>
 </head>
 <body>
@@ -76,23 +96,23 @@
     </div>
     <div class="memories">
       <article class="memory">
-        <div class="photo"><img src="sleepaki1.jpg" alt="Our first sleep call, December 3" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki1.jpg</b></div></div>
+        <div class="photo" role="button" tabindex="0" aria-label="Open Sleep Call 1 photo" data-index="0"><img src="sleepaki1.jpg" alt="Our first sleep call, December 3" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki1.jpg</b></div></div>
         <div class="memory-info"><small>DECEMBER 03, 2026</small><h3>Sleep Call #1</h3><p>The first of many nights I want to remember. ♡</p></div>
       </article>
       <article class="memory">
-        <div class="photo"><img src="sleepaki2.jpg" alt="Our second sleep call, December 4" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki2.jpg</b></div></div>
+        <div class="photo" role="button" tabindex="0" aria-label="Open Sleep Call 2 photo" data-index="1"><img src="sleepaki2.jpg" alt="Our second sleep call, December 4" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki2.jpg</b></div></div>
         <div class="memory-info"><small>DECEMBER 04, 2026</small><h3>Sleep Call #2</h3><p>Another night, another reason to smile because of you.</p></div>
       </article>
       <article class="memory">
-        <div class="photo"><img src="sleepaki3.jpg" alt="Our third sleep call, December 5" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki3.jpg</b></div></div>
+        <div class="photo" role="button" tabindex="0" aria-label="Open Sleep Call 3 photo" data-index="2"><img src="sleepaki3.jpg" alt="Our third sleep call, December 5" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki3.jpg</b></div></div>
         <div class="memory-info"><small>DECEMBER 05, 2026</small><h3>Sleep Call #3</h3><p>Even from a distance, you make me feel close to you.</p></div>
       </article>
       <article class="memory">
-        <div class="photo"><img src="sleepaki4.jpg" alt="Our fourth sleep call, December 6" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki4.jpg</b></div></div>
+        <div class="photo" role="button" tabindex="0" aria-label="Open Sleep Call 4 photo" data-index="3"><img src="sleepaki4.jpg" alt="Our fourth sleep call, December 6" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki4.jpg</b></div></div>
         <div class="memory-info"><small>DECEMBER 06, 2026</small><h3>Sleep Call #4</h3><p>One more page in our little story. I hope there are many more.</p></div>
       </article>
       <article class="memory">
-        <div class="photo"><img src="sleepaki5.jpg" alt="Our fifth sleep call, December 7" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki5.jpg</b></div></div>
+        <div class="photo" role="button" tabindex="0" aria-label="Open Sleep Call 5 photo" data-index="4"><img src="sleepaki5.jpg" alt="Our fifth sleep call, December 7" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki5.jpg</b></div></div>
         <div class="memory-info"><small>DECEMBER 07, 2026</small><h3>Sleep Call #5</h3><p>Our first five nights. And hopefully, just the beginning. ♡</p></div>
       </article>
     </div>
@@ -119,7 +139,78 @@
   </section>
   <footer>MADE WITH LOVE · FOR AKISHA ♡</footer>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Sleep call photo viewer">
+    <div class="viewer">
+      <div class="viewer-top">
+        <div class="viewer-date" id="viewerDate">DECEMBER 03, 2026</div>
+        <div class="viewer-count" id="viewerCount">1 / 5</div>
+        <button class="viewer-close" id="closeViewer" aria-label="Close photo viewer">×</button>
+      </div>
+      <button class="viewer-arrow viewer-prev" id="prevPhoto" aria-label="Previous photo">‹</button>
+      <div class="viewer-image-wrap"><img class="viewer-image" id="viewerImage" src="sleepaki1.jpg" alt="Sleep call memory"></div>
+      <button class="viewer-arrow viewer-next" id="nextPhoto" aria-label="Next photo">›</button>
+      <div class="viewer-caption" id="viewerCaption">Sleep Call #1 ♡</div>
+      <div class="viewer-hint">USE ← → ARROW KEYS OR SWIPE TO BROWSE</div>
+    </div>
+  </div>
+
   <script>
+    // Click any memory photo to open the full-screen next/previous viewer.
+    const memories = [
+      {src:'sleepaki1.jpg',date:'DECEMBER 03, 2026',title:'Sleep Call #1'},
+      {src:'sleepaki2.jpg',date:'DECEMBER 04, 2026',title:'Sleep Call #2'},
+      {src:'sleepaki3.jpg',date:'DECEMBER 05, 2026',title:'Sleep Call #3'},
+      {src:'sleepaki4.jpg',date:'DECEMBER 06, 2026',title:'Sleep Call #4'},
+      {src:'sleepaki5.jpg',date:'DECEMBER 07, 2026',title:'Sleep Call #5'}
+    ];
+    const lightbox=document.getElementById('lightbox');
+    const viewerImage=document.getElementById('viewerImage');
+    const viewerDate=document.getElementById('viewerDate');
+    const viewerCount=document.getElementById('viewerCount');
+    const viewerCaption=document.getElementById('viewerCaption');
+    let currentIndex=0;
+    function showPhoto(index){
+      currentIndex=(index+memories.length)%memories.length;
+      const item=memories[currentIndex];
+      viewerImage.src=item.src;
+      viewerImage.alt=item.title+' — '+item.date;
+      viewerDate.textContent=item.date;
+      viewerCount.textContent=(currentIndex+1)+' / '+memories.length;
+      viewerCaption.textContent=item.title+' ♡';
+    }
+    function openViewer(index){
+      showPhoto(index);
+      lightbox.classList.add('open');
+      document.body.style.overflow='hidden';
+      document.getElementById('closeViewer').focus();
+    }
+    function closeViewer(){
+      lightbox.classList.remove('open');
+      document.body.style.overflow='';
+    }
+    document.querySelectorAll('.photo').forEach(photo=>{
+      photo.addEventListener('click',()=>openViewer(Number(photo.dataset.index)));
+      photo.addEventListener('keydown',event=>{
+        if(event.key==='Enter'||event.key===' '){event.preventDefault();openViewer(Number(photo.dataset.index));}
+      });
+    });
+    document.getElementById('prevPhoto').addEventListener('click',()=>showPhoto(currentIndex-1));
+    document.getElementById('nextPhoto').addEventListener('click',()=>showPhoto(currentIndex+1));
+    document.getElementById('closeViewer').addEventListener('click',closeViewer);
+    lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeViewer();});
+    document.addEventListener('keydown',event=>{
+      if(!lightbox.classList.contains('open'))return;
+      if(event.key==='Escape')closeViewer();
+      if(event.key==='ArrowLeft')showPhoto(currentIndex-1);
+      if(event.key==='ArrowRight')showPhoto(currentIndex+1);
+    });
+    let touchStartX=0;
+    lightbox.addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
+    lightbox.addEventListener('touchend',event=>{
+      const delta=event.changedTouches[0].screenX-touchStartX;
+      if(Math.abs(delta)>45)showPhoto(currentIndex+(delta<0?1:-1));
+    },{passive:true});
+
     // Small floating hearts for a soft romantic touch
     function makeHeart(){
       const heart=document.createElement('span');
