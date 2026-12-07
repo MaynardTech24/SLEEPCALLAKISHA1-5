@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2b101d">
+  <title>Our First 5 Sleep Calls | Akisha ♡</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+    :root{--wine:#4a172d;--rose:#d98aa4;--cream:#fff7f2;--pink:#f5dce4;--ink:#321b27}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    .hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding:80px 22px;position:relative;overflow:hidden;color:#fff8f5;background:radial-gradient(circle at 20% 20%,#8d3b5c 0,transparent 35%),radial-gradient(circle at 80% 75%,#71314d 0,transparent 38%),linear-gradient(135deg,#210d18,#4a172d 60%,#29101d)}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:420px;height:420px}
+    .hero:before{top:-260px;right:-100px}.hero:after{bottom:-300px;left:-100px;width:550px;height:550px}
+    .hero-inner{position:relative;z-index:1;max-width:800px}
+    .eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:11px;color:#f2c8d6}
+    h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
+    h1{font-size:clamp(48px,9vw,92px);line-height:1.02;margin:22px 0}
+    h1 span{color:#f1b9cb;font-style:italic}
+    .hero p{font-size:clamp(15px,2vw,18px);color:#f7dfe7;line-height:1.8;max-width:570px;margin:0 auto}
+    .heart{font-size:28px;color:#f1b9cb;margin:28px 0 18px;animation:pulse 1.7s infinite}
+    @keyframes pulse{50%{transform:scale(1.18)}}
+    .button{display:inline-block;margin-top:30px;padding:14px 25px;border:1px solid #f2c8d6;border-radius:99px;color:white;text-decoration:none;letter-spacing:1px;font-size:12px;transition:.25s}
+    .button:hover{background:#fff;color:var(--wine);transform:translateY(-2px)}
+    section{padding:85px 20px}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 42px}
+    .section-head .eyebrow{color:#a64e70}
+    h2{font-size:clamp(34px,6vw,52px);margin:12px 0;color:var(--wine)}
+    .section-head p{color:#806875;line-height:1.7}
+    .memories{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .memory{background:white;border-radius:22px;overflow:hidden;box-shadow:0 12px 35px #4a172d12;border:1px solid #f1e3e8;transition:.3s}
+    .memory:hover{transform:translateY(-5px);box-shadow:0 18px 42px #4a172d1c}
+    .memory:last-child{grid-column:1/-1;max-width:510px;width:100%;justify-self:center}
+    .photo{height:300px;background:linear-gradient(135deg,#f3dce5,#ead0da);position:relative;overflow:hidden}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo .missing{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#8d6275;font-size:13px;line-height:1.6}
+    .photo img:not([src=""])+.missing{display:none}
+    .memory-info{padding:22px 24px 25px}
+    .memory-info small{letter-spacing:2px;color:#b16b86;font-size:10px;font-weight:700}
+    .memory-info h3{font-size:27px;margin:8px 0;color:var(--wine)}
+    .memory-info p{margin:0;color:#8a7480;font-size:14px;line-height:1.6}
+    .letter-wrap{background:linear-gradient(145deg,#f7e6eb,#fff8f4);padding:85px 20px}
+    .letter{max-width:820px;margin:auto;background:#fffdfb;border:1px solid #efd8e1;border-radius:26px;padding:clamp(28px,6vw,62px);box-shadow:0 20px 60px #4a172d12;position:relative}
+    .letter:before{content:"“";position:absolute;top:4px;left:22px;font:100px 'Playfair Display',serif;color:#f2dce4}
+    .letter .eyebrow{text-align:center;color:#b16b86;position:relative}
+    .letter h2{text-align:center;font-size:clamp(30px,5vw,43px);margin:14px 0 28px;position:relative}
+    .letter p{font-size:16px;line-height:2;color:#5e4350;margin:0 0 17px}
+    .letter .sign{text-align:center;color:#a64e70;font-family:'Playfair Display',serif;font-size:23px;font-style:italic;margin-top:30px}
+    .closing{text-align:center;padding:75px 20px;background:#2b101d;color:#fcecf1}
+    .closing h2{color:#f4c5d4;margin:12px 0}
+    .closing p{color:#d9b9c5}
+    footer{text-align:center;background:#2b101d;color:#9e7c8b;font-size:11px;padding:0 20px 28px;letter-spacing:1px}
+    .float-heart{position:fixed;bottom:-30px;color:#d98aa4;opacity:0;pointer-events:none;z-index:5;animation:floatUp 7s linear infinite}
+    @keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.5}90%{opacity:.4}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+    @media(max-width:650px){.memories{grid-template-columns:1fr}.memory:last-child{grid-column:auto}.photo{height:270px}section{padding:65px 16px}.letter p{font-size:15px}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">A little collection of us · December 3–7, 2026</div>
+      <div class="heart">♡</div>
+      <h1>Our First <span>5</span><br>Sleep Calls</h1>
+      <p>Five nights, countless little moments, and one person who makes even falling asleep feel special.</p>
+      <a class="button" href="#memories">OPEN OUR MEMORIES ↓</a>
+    </div>
+  </header>
+
+  <section id="memories">
+    <div class="section-head">
+      <div class="eyebrow">December 3 — 7</div>
+      <h2>Five nights with you</h2>
+      <p>Every call is a little memory I want to keep. Here's to our first five nights, love ko.</p>
+    </div>
+    <div class="memories">
+      <article class="memory">
+        <div class="photo"><img src="sleepaki1.jpg" alt="Our first sleep call, December 3" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki1.jpg</b></div></div>
+        <div class="memory-info"><small>DECEMBER 03, 2026</small><h3>Sleep Call #1</h3><p>The first of many nights I want to remember. ♡</p></div>
+      </article>
+      <article class="memory">
+        <div class="photo"><img src="sleepaki2.jpg" alt="Our second sleep call, December 4" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki2.jpg</b></div></div>
+        <div class="memory-info"><small>DECEMBER 04, 2026</small><h3>Sleep Call #2</h3><p>Another night, another reason to smile because of you.</p></div>
+      </article>
+      <article class="memory">
+        <div class="photo"><img src="sleepaki3.jpg" alt="Our third sleep call, December 5" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki3.jpg</b></div></div>
+        <div class="memory-info"><small>DECEMBER 05, 2026</small><h3>Sleep Call #3</h3><p>Even from a distance, you make me feel close to you.</p></div>
+      </article>
+      <article class="memory">
+        <div class="photo"><img src="sleepaki4.jpg" alt="Our fourth sleep call, December 6" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki4.jpg</b></div></div>
+        <div class="memory-info"><small>DECEMBER 06, 2026</small><h3>Sleep Call #4</h3><p>One more page in our little story. I hope there are many more.</p></div>
+      </article>
+      <article class="memory">
+        <div class="photo"><img src="sleepaki5.jpg" alt="Our fifth sleep call, December 7" onerror="this.style.display='none'"><div class="missing">Add your photo here:<br><b>sleepaki5.jpg</b></div></div>
+        <div class="memory-info"><small>DECEMBER 07, 2026</small><h3>Sleep Call #5</h3><p>Our first five nights. And hopefully, just the beginning. ♡</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="letter-wrap" id="letter">
+    <div class="letter">
+      <div class="eyebrow">A message from me to you</div>
+      <h2>For my love, Akisha ♡</h2>
+      <p>Gusto ko lang malaman mo na kahit madalas tayong nag-aasaran, nirerespeto, minamahal, at pinapahalagahan kita.</p>
+      <p>Nandito lang ako sa tabi mo, handang samahan ka sa bawat saya at lungkot. Kung binibiro man kita minsan kapag mainit ang ulo mo o nagsusungit ka, gusto ko lang naman na mapangiti ka. Gusto kong maging isa sa mga dahilan kung bakit ka ngumingiti araw-araw.</p>
+      <p>Tandaan mo, mahalaga ka sa akin. Huwag mong kakalimutan 'yan, ha?</p>
+      <p>At kung mambabae man ako, ikaw pa rin ang mahal ko... HAHAHA! JOKE LANG! NEVER KO GAGAWIN 'YON SA'YO. ❤️</p>
+      <p>Ingat ka palagi, love ko. Sleep well, my love. I love you! ❤️</p>
+      <div class="sign">Always here for you ♡</div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="heart">♡</div>
+    <div class="eyebrow">To many more nights</div>
+    <h2>Good night, my love.</h2>
+    <p>Sweet dreams, Akisha. I hope you always feel loved.</p>
+  </section>
+  <footer>MADE WITH LOVE · FOR AKISHA ♡</footer>
+
+  <script>
+    // Small floating hearts for a soft romantic touch
+    function makeHeart(){
+      const heart=document.createElement('span');
+      heart.className='float-heart';
+      heart.textContent=Math.random()>.5?'♡':'♥';
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.fontSize=(12+Math.random()*16)+'px';
+      heart.style.animationDuration=(6+Math.random()*5)+'s';
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),11000);
+    }
+    setInterval(makeHeart,1100);
+  </script>
+</body>
+</html>
